@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta name="description" content="Kasper Nation — identidade, estilo e presença digital.">
+  <title>KASPER NATION | Official</title>
+
+  <style>
+    :root {
+      --cream: #F7F7F1;
+      --cream-2: #ECEDE4;
+      --olive: #41452B;
+      --olive-2: #626747;
+      --gold: #A69A65;
+      --gold-light: #C6B98A;
+      --ink: #343728;
+      --muted: #777968;
+      --white: #FFFFFF;
+      --glass: rgba(255,255,255,.58);
+      --line: rgba(65,69,43,.14);
+      --shadow: 0 22px 60px rgba(48,52,32,.11);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .ambient {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(166,154,101,.16), transparent 28%),
+        radial-gradient(circle at 90% 78%, rgba(65,69,43,.10), transparent 30%);
+    }
+    .grain {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px clamp(18px, 6vw, 84px);
+      background: rgba(247,247,241,.78);
+      border-bottom: 1px solid rgba(65,69,43,.10);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      transition: box-shadow .3s ease, background .3s ease;
+    }
+    .site-header.scrolled { box-shadow: 0 8px 30px rgba(48,52,32,.08); background: rgba(247,247,241,.94); }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; border-radius: 50%; }
+    .brand-name { color: var(--olive); font-size: 15px; font-weight: 900; letter-spacing: 2px; }
+    .brand-name span { display: block; color: var(--gold); font-size: 8px; letter-spacing: 3.5px; font-weight: 700; }
+
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 30px); }
+    .nav a { text-decoration: none; font-size: 12px; font-weight: 750; letter-spacing: 1px; color: var(--olive); transition: color .25s; }
+    .nav a:hover { color: var(--gold); }
+    .nav .nav-cta { padding: 10px 17px; border-radius: 30px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(12px); }
+
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); color: var(--olive);
+      background: var(--glass); border-radius: 50%; width: 42px; height: 42px;
+      font-size: 20px; cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 13px 23px; border-radius: 999px;
+      text-decoration: none; font-size: 12px; font-weight: 850; letter-spacing: 1.1px;
+      color: var(--olive); border: 1px solid rgba(255,255,255,.9);
+      background: rgba(255,255,255,.56); backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.95), 0 9px 24px rgba(65,69,43,.10);
+      transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); background: var(--olive); color: var(--cream); box-shadow: 0 13px 28px rgba(65,69,43,.20); }
+    .btn.primary { background: var(--olive); color: var(--cream); border-color: var(--olive); }
+    .btn.primary:hover { background: var(--gold); border-color: var(--gold); }
+    .btn.light { background: rgba(255,255,255,.12); color: var(--cream); border-color: rgba(255,255,255,.35); }
+    .btn.light:hover { background: var(--cream); color: var(--olive); }
+
+    .hero {
+      min-height: 100svh; padding: 145px 22px 85px;
+      display: grid; place-items: center; text-align: center; position: relative;
+    }
+    .hero-inner { max-width: 900px; }
+    .logo-halo {
+      width: clamp(155px, 21vw, 220px); aspect-ratio: 1; padding: 7px;
+      margin: 0 auto 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--olive), var(--gold-light), var(--olive-2));
+      box-shadow: 0 18px 55px rgba(65,69,43,.20);
+      animation: float 5s ease-in-out infinite;
+    }
+    .logo-halo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: var(--cream); border: 5px solid var(--cream); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .eyebrow { color: var(--gold); font-size: 11px; font-weight: 850; letter-spacing: 5px; text-transform: uppercase; }
+    h1 { margin: 10px 0 4px; color: var(--olive); font-size: clamp(42px, 8.2vw, 88px); line-height: 1.02; letter-spacing: clamp(2px, .7vw, 8px); font-weight: 950; }
+    .hero-subtitle { color: var(--gold); text-transform: uppercase; letter-spacing: 4px; font-size: clamp(11px, 1.7vw, 15px); font-weight: 750; }
+    .hero-copy { max-width: 620px; margin: 23px auto 30px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; }
+    .scroll-note { position: absolute; bottom: 24px; color: var(--gold); font-size: 9px; letter-spacing: 3px; text-transform: uppercase; }
+    .scroll-note::after { content: ""; display: block; width: 1px; height: 30px; margin: 9px auto 0; background: var(--gold); }
+
+    section { padding: 100px clamp(20px, 8vw, 120px); }
+    .section-head { text-align: center; margin: 0 auto 42px; max-width: 720px; }
+    .section-kicker { color: var(--gold); font-size: 10px; letter-spacing: 4px; font-weight: 850; text-transform: uppercase; }
+    .section-title { margin-top: 8px; color: var(--olive); font-size: clamp(27px, 4vw, 42px); line-height: 1.15; letter-spacing: 1.5px; }
+    .section-title span { color: var(--gold); }
+    .section-description { color: var(--muted); margin-top: 15px; font-size: 14px; line-height: 1.85; }
+
+    .about-card {
+      max-width: 900px; margin: auto; padding: clamp(28px, 5vw, 52px);
+      border: 1px solid var(--line); border-radius: 25px;
+      background: rgba(255,255,255,.64); backdrop-filter: blur(18px);
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .about-card p { max-width: 720px; margin: auto; color: var(--muted); line-height: 2; font-size: 15px; }
+    .ornament { width: 55px; height: 2px; background: var(--gold); margin: 24px auto 0; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: auto; }
+    .feature {
+      padding: 34px 26px; border-radius: 20px; background: rgba(255,255,255,.78);
+      border: 1px solid var(--line); box-shadow: 0 10px 35px rgba(65,69,43,.06);
+      text-align: center; transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .feature:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: var(--shadow); }
+    .feature-icon { width: 58px; height: 58px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 50%; color: var(--cream); background: var(--olive); font-size: 25px; }
+    .feature h3 { color: var(--olive); font-size: 17px; margin-bottom: 10px; }
+    .feature p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    /* VIDEO — destaque principal, com controlos nativos e proporção adaptável */
+    .video-section { background: linear-gradient(180deg, var(--cream-2), var(--cream)); }
+    .video-shell {
+      max-width: 1000px; margin: auto; padding: 12px;
+      border-radius: 25px; border: 1px solid rgba(166,154,101,.55);
+      background: rgba(255,255,255,.72); box-shadow: 0 24px 70px rgba(48,52,32,.16);
+      backdrop-filter: blur(18px);
+    }
+    .video-frame { position: relative; overflow: hidden; border-radius: 17px; background: #171910; }
+    .video-frame video {
+      display: block; width: 100%; height: auto; max-height: 72vh;
+      aspect-ratio: 720 / 400; object-fit: contain; background: #171910;
+    }
+    .video-caption {
+      display: flex; align-items: center; justify-content: space-between; gap: 15px;
+      padding: 18px 8px 5px;
+    }
+    .video-caption strong { display: block; color: var(--olive); font-size: 13px; letter-spacing: 1.5px; }
+    .video-caption span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .video-tag { color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: 2px; white-space: nowrap; }
+
+    .highlights { background: var(--olive); }
+    .highlights .section-title { color: var(--cream); }
+    .highlights .section-description { color: rgba(247,247,241,.70); }
+    .highlight-grid { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .highlight {
+      min-height: 225px; padding: 30px 20px; border: 1px solid rgba(198,185,138,.45);
+      border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: var(--cream); background: rgba(255,255,255,.06);
+      transition: transform .3s, background .3s;
+    }
+    .highlight:nth-child(2) { background: rgba(198,185,138,.12); }
+    .highlight:hover { transform: translateY(-7px); background: rgba(255,255,255,.13); }
+    .highlight .symbol { color: var(--gold-light); font-size: 35px; margin-bottom: 12px; }
+    .highlight h3 { font-size: 15px; letter-spacing: 2px; }
+    .highlight p { color: rgba(247,247,241,.68); font-size: 12px; margin-top: 8px; }
+
+    .instagram-cta { text-align: center; }
+    .instagram-panel {
+      max-width: 850px; margin: auto; padding: clamp(30px, 6vw, 58px);
+      border-radius: 25px; background: rgba(255,255,255,.7); border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .instagram-panel p { max-width: 580px; margin: 0 auto 25px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .handle { color: var(--olive); font-size: clamp(20px, 4vw, 30px); font-weight: 900; letter-spacing: 1px; margin: 8px 0 22px; }
+
+    .contact { padding: 85px 20px; background: var(--cream-2); text-align: center; }
+    .contact .section-title { margin-bottom: 15px; }
+    .contact p { color: var(--muted); margin: 0 auto 25px; max-width: 580px; font-size: 14px; }
+
+    footer { padding: 28px 20px; background: #303321; text-align: center; color: rgba(247,247,241,.7); font-size: 11px; letter-spacing: .5px; }
+    footer strong { display: block; color: var(--gold-light); font-size: 14px; letter-spacing: 3px; margin-bottom: 5px; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 800px) {
+      .menu-toggle { display: block; }
+      .nav {
+        display: none; position: absolute; top: 72px; left: 14px; right: 14px;
+        padding: 18px; border-radius: 18px; flex-direction: column; align-items: stretch; gap: 0;
+        background: rgba(247,247,241,.97); border: 1px solid var(--line);
+        box-shadow: var(--shadow); backdrop-filter: blur(20px);
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 10px; }
+      .nav .nav-cta { text-align: center; margin-top: 8px; }
+      .features, .highlight-grid { grid-template-columns: 1fr; }
+      section { padding-top: 78px; padding-bottom: 78px; }
+      .video-caption { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient"></div>
+  <div class="grain"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#inicio" aria-label="Kasper Nation - início">
+      <img src="kasperlogo.jpg" alt="Logótipo Kasper Nation">
+      <span class="brand-name">KASPER NATION<span>OFFICIAL EXPERIENCE</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="#inicio">INÍCIO</a>
+      <a href="#sobre">SOBRE</a>
+      <a href="#video">VÍDEO</a>
+      <a href="#destaques">DESTAQUES</a>
+      <a class="nav-cta" href="https://www.instagram.com/kaspernation.26k/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="logo-halo">
+          <img src="kasperlogo.jpg" alt="Logótipo oficial Kasper Nation">
+        </div>
+        <div class="eyebrow">A unique identity</div>
+        <h1>KASPER NATION</h1>
+        <div class="hero-subtitle">Official Digital Experience</div>
+        <p class="hero-copy">
+          Bem-vindo ao universo KASPER NATION. Um espaço digital que celebra
+          identidade, estilo e presença. Explora a página e acompanha o perfil oficial.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://www.instagram.com/kaspernation.26k/" target="_blank" rel="noopener noreferrer">VISITAR INSTAGRAM <span>↗</span></a>
+          <a class="btn" href="#video">ASSISTIR AO VÍDEO <span>↓</span></a>
+        </div>
+      </div>
+      <div class="scroll-note">SCROLL TO EXPLORE</div>
+    </section>
+
+    <section id="sobre" class="reveal">
+      <div class="section-head">
+        <div class="section-kicker">Discover the identity</div>
+        <h2 class="section-title">SOBRE <span>KASPER NATION</span></h2>
+      </div>
+      <div class="about-card">
+        <p>
+          KASPER NATION apresenta uma identidade visual própria, inspirada
+          em tons naturais, elegância e simplicidade. Este website é um espaço
+          de apresentação da marca e de ligação com a sua comunidade digital.
+          Visita o Instagram oficial para conhecer as publicações e novidades.
+        </p>
+        <div class="ornament"></div>
+      </div>
+    </section>
+
+    <section class="reveal" id="conteudo">
+      <div class="section-head">
+        <div class="section-kicker">Explore more</div>
+        <h2 class="section-title">O NOSSO <span>UNIVERSO</span></h2>
+        <p class="section-description">Uma experiência digital com uma identidade visual simples e marcante.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon">✦</div>
+          <h3>Identidade</h3>
+          <p>Uma imagem visual com personalidade, elegância e autenticidade.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">◎</div>
+          <h3>Instagram</h3>
+          <p>Acompanha o perfil oficial e descobre as publicações e novidades.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">♛</div>
+          <h3>Comunidade</h3>
+          <p>Um ponto de encontro digital para quem acompanha KASPER NATION.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="video-section reveal" id="video">
+      <div class="section-head">
+        <div class="section-kicker">Featured media</div>
+        <h2 class="section-title">KASPER NATION <span>VIDEO</span></h2>
+        <p class="section-description">
+          Assiste ao vídeo em destaque. Usa os controlos do leitor para reproduzir,
+          pausar, ajustar o volume ou visualizar em ecrã inteiro.
+        </p>
+      </div>
+
+      <div class="video-shell">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" poster="logo-kasper.webp">
+            <source src="kasper-nation-video.mp4" type="video/mp4">
+            O teu navegador não suporta a reprodução deste vídeo.
+            <a href="kasper-nation-video.mp4">Abrir o vídeo</a>
+          </video>
+        </div>
+        <div class="video-caption">
+          <div>
+            <strong>KASPER NATION — FEATURED VIDEO</strong>
+            <span>Vídeo oficial apresentado nesta página.</span>
+          </div>
+          <div class="video-tag">PLAY • WATCH • ENJOY</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights reveal" id="destaques">
+      <div class="section-head">
+        <div class="section-kicker">The signature</div>
+        <h2 class="section-title">ÁREA DE <span>DESTAQUES</span></h2>
+        <p class="section-description">A identidade KASPER NATION em três elementos.</p>
+      </div>
+      <div class="highlight-grid">
+        <article class="highlight">
+          <div class="symbol">✦</div>
+          <h3>IDENTIDADE</h3>
+          <p>Estilo e personalidade.</p>
+        </article>
+        <article class="highlight">
+          <div class="symbol">◎</div>
+          <h3>PRESENÇA</h3>
+          <p>Conexão no mundo digital.</p>
+        </article>
+        <article class="highlight">
+          <div class="symbol">♛</div>
+          <h3>COMUNIDADE</h3>
+          <p>Uma identidade que aproxima.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="instagram-cta reveal">
+      <div class="section-head">
+        <div class="section-kicker">Stay connected</div>
+        <h2 class="section-title">SEGUE A <span>NOSSA PÁGINA</span></h2>
+      </div>
+      <div class="instagram-panel">
+        <p>Visita o perfil oficial KASPER NATION no Instagram e acompanha diretamente as publicações e novidades.</p>
+        <div class="handle">@kaspernation.26k</div>
+        <a class="btn primary" href="https://www.instagram.com/kaspernation.26k/" target="_blank" rel="noopener noreferrer">ABRIR PERFIL NO INSTAGRAM ↗</a>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contacto">
+      <div class="section-kicker">Connect with us</div>
+      <h2 class="section-title">ENTRA NO UNIVERSO <span>KASPER</span></h2>
+      <p>Acompanha o perfil oficial e fica ligado à presença digital KASPER NATION.</p>
+      <a class="btn primary" href="https://www.instagram.com/kaspernation.26k/" target="_blank" rel="noopener noreferrer">VISITAR PERFIL OFICIAL ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>KASPER NATION</strong>
+    © 2026 — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const header = document.querySelector(".site-header");
+    const menuToggle = document.getElementById("menuToggle");
+    const nav = document.getElementById("mainNav");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
